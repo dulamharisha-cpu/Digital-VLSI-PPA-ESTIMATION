@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Digital VLSI PPA Prediction</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="college-name">
+        BONAM VENKATA CHALAMAYYA ENGINEERING COLLEGE
+    </div>
+
+    <p>Department of Electronics and Communication Engineering</p>
+    <p>Batch A2 | 2023 - 2027</p>
+</header>
+
+
+<main class="container">
+
+    <section class="hero">
+        <h1>Digital VLSI PPA Prediction</h1>
+
+        <p>
+            Machine Learning Based Power, Performance and Area Estimation
+            for Digital VLSI Circuits
+        </p>
+    </section>
+
+
+    <!-- CIRCUIT SELECTION -->
+
+    <section class="card">
+
+        <h2>Circuit Selection</h2>
+
+        <div class="form-group">
+
+            <label for="category">
+                Select Circuit Category
+            </label>
+
+            <select id="category">
+                <option value="">Loading categories...</option>
+            </select>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label for="circuit">
+                Select Digital Circuit
+            </label>
+
+            <select id="circuit" disabled>
+                <option value="">Select category first</option>
+            </select>
+
+        </div>
+
+
+        <button id="predictBtn">
+            Predict PPA
+        </button>
+
+        <p id="statusMessage"></p>
+
+    </section>
+
+
+    <!-- PPA RESULTS -->
+
+    <section class="card" id="resultsSection" hidden>
+
+        <h2>PPA Prediction Results</h2>
+
+        <div class="results-grid">
+
+            <div class="result-box">
+                <h3>Power</h3>
+                <p id="power">--</p>
+                <span>mW</span>
+            </div>
+
+            <div class="result-box">
+                <h3>Delay</h3>
+                <p id="delay">--</p>
+                <span>ns</span>
+            </div>
+
+            <div class="result-box">
+                <h3>Area</h3>
+                <p id="area">--</p>
+                <span>µm²</span>
+            </div>
+
+        </div>
+
+        <p id="dataNote" class="note"></p>
+
+    </section>
+
+
+    <!-- GEMINI AI ASSISTANT -->
+
+    <section class="card">
+
+        <h2>Gemini AI Assistant</h2>
+
+        <p>
+            Ask questions about the predicted Power, Delay, Area
+            and VLSI circuit optimization.
+        </p>
+
+        <div id="aiStatus" class="status">
+            Checking Gemini connection...
+        </div>
+
+        <div class="form-group">
+
+            <label for="question">
+                Ask your question
+            </label>
+
+            <textarea
+                id="question"
+                placeholder="Example: How can I reduce power consumption?"
+                rows="4"
+            ></textarea>
+
+        </div>
+
+        <button id="askBtn">
+            Ask Gemini AI
+        </button>
+
+        <div id="aiAnswer" class="ai-answer">
+            Gemini AI response will appear here.
+        </div>
+
+    </section>
+
+
+    <!-- PROJECT INFORMATION -->
+
+    <section class="card">
+
+        <h2>About This Project</h2>
+
+        <p>
+            This project uses Machine Learning techniques to estimate
+            Power, Delay and Area parameters of digital VLSI circuits.
+            Google Gemini AI provides explanations and optimization
+            suggestions based on the prediction results.
+        </p>
+
+    </section>
+
+</main>
+
+
+<footer>
+    <p>Digital VLSI PPA Prediction Project | ECE | 2023-2027</p>
+</footer>
+
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
